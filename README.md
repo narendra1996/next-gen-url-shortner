@@ -2,7 +2,16 @@
 
 A high-performance, production-grade URL Shortener designed as a Maven multi-module Spring Boot application. 
 
-## 🏗 Project Architecture
+---
+
+## 📚 Platform Documentation & Evaluator Guides
+
+For detailed technical blueprints, architecture diagrams, and step-by-step user journeys:
+
+* 📐 **[Architecture Specification](docs/ARCHITECTURE.md)**: Deep dive into the `BlockAllocator` ID range allocation, Base62 codec, Caffeine L1 / Redis L2 multi-layer caching, and decoupled async analytics.
+* 🚀 **[Features & User Journey Guide](docs/FEATURES_AND_USER_JOURNEY.md)**: End-to-end flowchart covering Single/Bulk shorten modes, Custom Slugs, Link Expiration TTL, QR Code generation, Telemetry Insights modal, and REST API endpoint reference.
+
+---
 
 This project strictly adheres to separation of concerns via a multi-module architecture:
 
