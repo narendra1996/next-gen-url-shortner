@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
     <div class="background-elements">
@@ -34,13 +34,13 @@
                         </linearGradient>
                     </defs>
                 </svg>
-                <span>Nexus Enterprise Link Platform</span>
+                <span>ApexLink Engine</span>
             </div>
         </div>
     </nav>
 
     <main class="main-content">
-        <section class="hero">
+        <section class="hero" style="width: 100%;">
             <h1>Next-Gen URL Shortener</h1>
             <p>BlockAllocator Engine • Caffeine L1 Cache • Decoupled Event Analytics</p>
             
@@ -76,7 +76,7 @@
                 </div>
             </div>
 
-            <div class="glass-panel" style="padding: 24px;">
+            <div class="glass-panel form-card-panel" style="padding: 24px; width: 100%; box-sizing: border-box;">
                 <div class="mode-tabs">
                     <button id="tabSingleMode" class="mode-tab-btn active">Single Link</button>
                     <button id="tabBatchMode" class="mode-tab-btn">Batch Shorten (Bulk)</button>
@@ -111,7 +111,7 @@
                 </div>
             </div>
 
-            <div id="resultCard" class="result-card glass-panel hidden" style="margin-top: 24px;">
+            <div id="resultCard" class="result-card glass-panel hidden" style="margin-top: 24px; width: 100%; box-sizing: border-box;">
                 <div class="result-content" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;">
                     <div class="qr-container hidden" id="qrContainer">
                         <img id="qrCodeImg" src="" alt="QR Code" class="qr-code-img">
@@ -233,6 +233,6 @@
         </div>
     </div>
 
-    <script src="/app.js?v=2"></script>
+    <script src="/app.js?v=3"></script>
 </body>
 </html>

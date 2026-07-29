@@ -1,8 +1,8 @@
-# Enterprise Next-Gen URL Shortener - Architecture Specification
+# ApexLink Engine - Architecture Specification
 
 ## 1. Executive Summary
 
-The **Enterprise Next-Gen URL Shortener** is a high-throughput, low-latency URL shortening engine built as a Maven multi-module Spring Boot application. Designed to process millions of redirects per minute, it uses a distributed ID range allocator (`BlockAllocator`), Caffeine L1 in-memory caching, Liquibase schema management, and decoupled asynchronous event analytics.
+The **ApexLink Engine** is a high-throughput, low-latency URL shortening platform built as a Maven multi-module Spring Boot application. Designed to process millions of redirects per minute, it uses a distributed ID range allocator (`BlockAllocator`), Caffeine L1 in-memory caching, Liquibase schema management, and decoupled asynchronous event analytics.
 
 ---
 
