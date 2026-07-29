@@ -235,7 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mode Switching
     const tabSingleMode = document.getElementById('tabSingleMode');
     const tabBatchMode = document.getElementById('tabBatchMode');
-    const shortenForm = document.getElementById('shortenForm');
     const batchFormContainer = document.getElementById('batchFormContainer');
     const batchShortenBtn = document.getElementById('batchShortenBtn');
     const batchUrlsInput = document.getElementById('batchUrlsInput');
