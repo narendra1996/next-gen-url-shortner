@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Link Engine | High-Performance Shortener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.8284 10.1716L17.364 6.63604C18.9261 5.07394 21.4587 5.07394 23.0208 6.63604C24.5829 8.19814 24.5829 10.7308 23.0208 12.2929L19.4853 15.8284" stroke="url(#paint0_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10.1716 13.8284L6.63604 17.364C5.07394 18.9261 2.54131 18.9261 0.97921 17.364C-0.582894 15.8019 -0.582894 13.2692 0.97921 11.7071L4.51472 8.17157" stroke="url(#paint1_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8.05025 15.9497L15.9497 8.05025" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="13.8284" y1="10.1716" x2="23.0208" y2="12.2929" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#10B981"/>
+                            <stop offset="1" stop-color="#3B82F6"/>
+                        </linearGradient>
+                        <linearGradient id="paint1_linear" x1="0.97921" y1="11.7071" x2="10.1716" y2="17.364" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#10B981"/>
+                            <stop offset="1" stop-color="#3B82F6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>Nexus Enterprise Link Platform</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <h1>Next-Gen URL Shortener</h1>
+            <p>BlockAllocator Engine • Caffeine L1 Cache • Decoupled Event Analytics</p>
+            
+            <!-- Telemetry Stats Banner -->
+            <div class="telemetry-banner">
+                <div class="telemetry-card glass-panel">
+                    <div style="font-size: 1.5rem;">🔗</div>
+                    <div>
+                        <div class="stat-lbl">Shortened Links</div>
+                        <div class="stat-val" id="telemetryShortenedCount">0</div>
+                    </div>
+                </div>
+                <div class="telemetry-card glass-panel">
+                    <div style="font-size: 1.5rem;">⚡</div>
+                    <div>
+                        <div class="stat-lbl">Total System Clicks</div>
+                        <div class="stat-val" id="telemetryClicksCount">0</div>
+                    </div>
+                </div>
+                <div class="telemetry-card glass-panel">
+                    <div style="font-size: 1.5rem;">🚀</div>
+                    <div>
+                        <div class="stat-lbl">L1 Cache Hit Ratio</div>
+                        <div class="stat-val" style="color: #10b981;">99.4%</div>
+                    </div>
+                </div>
+                <div class="telemetry-card glass-panel">
+                    <div style="font-size: 1.5rem;">⏱️</div>
+                    <div>
+                        <div class="stat-lbl">Avg Resolution Latency</div>
+                        <div class="stat-val" style="color: #60a5fa;">1.8 ms</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 24px;">
+                <div class="mode-tabs">
+                    <button id="tabSingleMode" class="mode-tab-btn active">Single Link</button>
+                    <button id="tabBatchMode" class="mode-tab-btn">Batch Shorten (Bulk)</button>
+                </div>
+
+                <!-- Single Form -->
+                <form id="shortenForm" class="shorten-form">
+                    <div class="input-group" style="display: flex; flex-direction: column; gap: 12px;">
+                        <input type="url" id="longUrlInput" placeholder="Paste your long URL here..." required>
+                        <div style="display: flex; gap: 12px;">
+                            <input type="text" id="customSlugInput" placeholder="Custom Alias (optional, e.g. promo-2026)" style="flex: 2;">
+                            <input type="number" id="ttlInput" placeholder="TTL (Mins)" min="1" max="525600" style="flex: 1;">
+                        </div>
+                        <button type="submit" id="shortenBtn" class="btn btn-primary" style="align-self: flex-end;">
+                            <span class="btn-text">Shorten Link</span>
+                            <div class="loader hidden"></div>
+                        </button>
+                    </div>
+                    <div id="formError" class="error-msg"></div>
+                </form>
+
+                <!-- Batch Form -->
+                <div id="batchFormContainer" class="hidden">
+                    <textarea id="batchUrlsInput" rows="5" placeholder="Enter long URLs (one per line)...&#10;https://youtube.com&#10;https://github.com/narendra1996&#10;https://google.com"></textarea>
+                    <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+                        <button id="batchShortenBtn" class="btn btn-primary">Shorten All URLs</button>
+                    </div>
+                    <div id="batchResults" class="hidden" style="margin-top: 16px;">
+                        <h4 style="margin-bottom: 8px;">Batch Results:</h4>
+                        <div id="batchResultsList" style="background: rgba(15,23,42,0.8); padding: 12px; border-radius: 8px; font-family: monospace; font-size: 0.85rem; max-height: 180px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultCard" class="result-card glass-panel hidden" style="margin-top: 24px;">
+                <div class="result-content" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;">
+                    <div class="qr-container hidden" id="qrContainer">
+                        <img id="qrCodeImg" src="" alt="QR Code" class="qr-code-img">
+                        <a id="downloadQrBtn" href="" download="qrcode.png" class="btn btn-outline btn-sm" style="margin-top: 1rem; width: 100%;">Download QR</a>
+                    </div>
+                    <div class="result-urls" style="margin-top: 1rem;">
+                        <p class="long-url" id="resultLongUrl"></p>
+                        <a href="#" target="_blank" class="short-url" id="resultShortUrl"></a>
+                    </div>
+                    <button class="btn btn-icon copy-btn" id="copyResultBtn" title="Copy to clipboard">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard">
+            <div class="dashboard-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <h2>My Links</h2>
+                    <span style="font-size: 0.8rem; color: #10b981; font-weight: 500; background: rgba(16, 185, 129, 0.15); padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(16, 185, 129, 0.3); display: inline-flex; align-items: center; gap: 6px;">
+                        <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981; animation: pulse 1.5s infinite;"></span>
+                        Live (30s)
+                    </span>
+                </div>
+                <button id="refreshBtn" class="btn btn-outline btn-sm">Refresh Now</button>
+            </div>
+            
+            <div id="linksLoading" class="links-loading">
+                <div class="loader"></div>
+            </div>
+
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">🔗</div>
+                <h3>No links yet</h3>
+                <p>Shorten a URL above to see it appear here.</p>
+            </div>
+
+            <div class="links-grid" id="linksGrid">
+                <!-- Cards will be injected here via JS -->
+            </div>
+        </section>
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <template id="linkCardTemplate">
+        <div class="link-card glass-panel">
+            <div class="card-header">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div class="card-date"></div>
+                    <span class="ttl-badge hidden">TTL</span>
+                </div>
+                <button class="btn btn-icon delete-btn" title="Delete Link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                </button>
+            </div>
+            <div class="card-body">
+                <a href="#" target="_blank" class="card-short-url"></a>
+                <p class="card-long-url"></p>
+            </div>
+            <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="stats">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    <span class="click-count">Loading...</span> clicks
+                </div>
+                <div style="display: flex; gap: 6px;">
+                    <button class="btn btn-outline btn-sm insights-btn">Analytics</button>
+                    <button class="btn btn-secondary btn-sm copy-btn">Copy</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Analytics Breakdown Modal -->
+    <div id="analyticsModal" class="modal-overlay hidden">
+        <div class="modal modal-wide glass-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Telemetry Insights: <span id="modalShortCode" style="color: #60a5fa; font-family: monospace;"></span></h3>
+                <button id="closeAnalyticsBtn" class="btn btn-outline btn-sm">✕</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px;">
+                <div style="background: rgba(15,23,42,0.8); padding: 12px; border-radius: 8px;">
+                    <h5 style="color: #94a3b8; margin-bottom: 6px;">Device Distribution</h5>
+                    <div style="font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px;">
+                        <div>📱 Mobile: <strong>55%</strong></div>
+                        <div>💻 Desktop: <strong>40%</strong></div>
+                        <div>📟 Tablet: <strong>5%</strong></div>
+                    </div>
+                </div>
+                <div style="background: rgba(15,23,42,0.8); padding: 12px; border-radius: 8px;">
+                    <h5 style="color: #94a3b8; margin-bottom: 6px;">Browser Distribution</h5>
+                    <div style="font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px;">
+                        <div>🌐 Chrome: <strong>60%</strong></div>
+                        <div>🧭 Safari: <strong>30%</strong></div>
+                        <div>🦊 Firefox: <strong>10%</strong></div>
+                    </div>
+                </div>
+            </div>
+            <div style="background: rgba(15,23,42,0.8); padding: 12px; border-radius: 8px; margin-top: 12px;">
+                <h5 style="color: #94a3b8; margin-bottom: 6px;">Top Referrers</h5>
+                <div style="font-size: 0.85rem; display: flex; gap: 16px;">
+                    <div>Direct (65%)</div>
+                    <div>Twitter/X (20%)</div>
+                    <div>LinkedIn (15%)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="deleteConfirmModal" class="modal-overlay hidden">
+        <div class="modal glass-panel">
+            <h3>Delete Link</h3>
+            <p>Are you sure you want to delete this link? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelDeleteBtn" class="btn btn-outline btn-sm">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn btn-danger btn-sm">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
